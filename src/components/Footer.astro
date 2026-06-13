@@ -1,0 +1,148 @@
+---
+import { site, footer } from '@/data/site';
+
+const year = new Date().getFullYear();
+const telHref = `tel:${site.phone.replace(/[^0-9]/g, '')}`;
+const socials = [
+  { url: site.social.facebook, icon: 'fa-facebook-f' },
+  { url: site.social.twitter, icon: 'fa-twitter' },
+  { url: site.social.linkedin, icon: 'fa-linkedin-in' },
+  { url: site.social.instagram, icon: 'fa-instagram' },
+].filter((s) => s.url);
+---
+
+<footer id="contact" class="bg-brand-black border-t border-white/10 pt-20 pb-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+      <!-- Brand -->
+      <div>
+        <a href="/" class="flex items-center mb-6">
+          <img src={site.logoUrl} alt={`${site.companyName} Logo`} width="160" height="80" class="h-20 w-auto" />
+        </a>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+          {footer.description}
+        </p>
+        {
+          socials.length > 0 && (
+            <div class="flex gap-4">
+              {socials.map((s) => (
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-brand-gold hover:text-brand-black transition-colors"
+                >
+                  <i class={`fa-brands ${s.icon}`} />
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+
+      <!-- Practice Areas -->
+      <div>
+        <h4 class="text-white font-serif text-xl mb-6 border-b border-brand-gold/30 pb-2 inline-block">
+          Practice Areas
+        </h4>
+        <ul class="space-y-3">
+          {
+            footer.practiceAreas.map((item) => (
+              <li>
+                <a href={item.url} class="text-gray-400 hover:text-brand-gold text-sm transition-colors flex items-center gap-2">
+                  <i class="fa-solid fa-angle-right text-brand-gold text-xs" /> {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="text-white font-serif text-xl mb-6 border-b border-brand-gold/30 pb-2 inline-block">
+          Quick Links
+        </h4>
+        <ul class="space-y-3">
+          {
+            footer.quickLinks.map((item) => (
+              <li>
+                <a href={item.url} class="text-gray-400 hover:text-brand-gold text-sm transition-colors">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="text-white font-serif text-xl mb-6 border-b border-brand-gold/30 pb-2 inline-block">
+          Contact Us
+        </h4>
+        <ul class="space-y-4">
+          {
+            site.address && (
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-location-dot text-brand-gold mt-1" />
+                <span class="text-gray-400 text-sm">
+                  {site.address}
+                  {site.addressLine2 && (
+                    <>
+                      <br />
+                      {site.addressLine2}
+                    </>
+                  )}
+                </span>
+              </li>
+            )
+          }
+          {
+            site.phone && (
+              <li class="flex items-center gap-3">
+                <i class="fa-solid fa-phone text-brand-gold" />
+                <a href={telHref} class="text-gray-400 hover:text-brand-gold text-sm transition-colors">
+                  {site.phone}
+                </a>
+              </li>
+            )
+          }
+          {
+            site.email && (
+              <li class="flex items-center gap-3">
+                <i class="fa-solid fa-envelope text-brand-gold" />
+                <a href={`mailto:${site.email}`} class="text-gray-400 hover:text-brand-gold text-sm transition-colors">
+                  {site.email}
+                </a>
+              </li>
+            )
+          }
+        </ul>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="text-gray-500 text-sm text-center md:text-left">
+        &copy; {year} {site.companyName}. All rights reserved.
+        {
+          footer.bottomLinks.length > 0 && (
+            <>
+              <span class="hidden md:inline">|</span>
+              {footer.bottomLinks.map((link, index) => (
+                <>
+                  <a href={link.url} class="hover:text-white transition-colors">
+                    {link.label}
+                  </a>
+                  {index < footer.bottomLinks.length - 1 ? ' | ' : ''}
+                </>
+              ))}
+            </>
+          )
+        }
+      </p>
+      <p class="text-gray-500 text-sm">Designed for Conversion &amp; Trust.</p>
+    </div>
+  </div>
+</footer>

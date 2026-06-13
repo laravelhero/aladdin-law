@@ -1,0 +1,11 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+import GetInTouch from '@/components/home/GetInTouch.astro';
+import { site } from '@/data/site';
+---
+
+<Layout title={`Contact Us | ${site.companyName}`}>
+  <PageHero title="Contact Us" imageUrl="/images/p1.webp" />
+  <GetInTouch />
+</Layout>

@@ -1,0 +1,43 @@
+---
+interface Props {
+  target: number;
+  suffix?: string;
+  prefix?: string;
+  decimals?: number;
+}
+
+const { target, suffix = '', prefix = '', decimals = 0 } = Astro.props;
+---
+
+<span
+  x-data={`{
+    current: 0,
+    target: ${target},
+    decimals: ${decimals},
+    startAnimation() {
+      const duration = 2500;
+      let startTimestamp = null;
+      const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+        this.current = ease * this.target;
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          this.current = this.target;
+        }
+      };
+      requestAnimationFrame(step);
+    },
+    get display() {
+      return Number(this.current).toLocaleString('en-US', {
+        minimumFractionDigits: this.decimals,
+        maximumFractionDigits: this.decimals
+      });
+    }
+  }`}
+  x-intersect.once="startAnimation()"
+>
+  {prefix}<span x-text="display"></span>{suffix}
+</span>

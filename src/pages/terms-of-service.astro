@@ -1,0 +1,17 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { site } from '@/data/site';
+
+const content =
+  "<h2><strong>Terms of Service</strong></h2><p>By accessing and using this website, you accept and agree to be bound by the terms and provisions of this agreement.</p><h3><strong>Use of Website</strong></h3><p>This website is provided for informational purposes only. Nothing on this site constitutes legal advice or creates an attorney-client relationship. Every case is unique; please consult with an attorney for advice regarding your specific situation.</p><h3><strong>Intellectual Property</strong></h3><p>All content on this website, including text, graphics, logos, and images, is the property of Aladdin's Law Firm and is protected by applicable copyright laws.</p><h3><strong>Disclaimer</strong></h3><p>The information provided on this website is for general informational purposes only and should not be relied upon as legal advice. Results from prior cases do not guarantee similar outcomes.</p><h3><strong>Contact</strong></h3><p>For questions about these Terms of Service, please contact us at info@alauddinslawfirm.com.</p>";
+---
+
+<Layout title={`Terms of Service | ${site.companyName}`}>
+  <PageHero title="Terms of Service" />
+  <section class="py-24 bg-brand-dark">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="prose prose-lg prose-invert max-w-none text-gray-300 font-light leading-loose custom-prose" set:html={content} />
+    </div>
+  </section>
+</Layout>

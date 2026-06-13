@@ -1,0 +1,15 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+import FirmOverview from '@/components/home/FirmOverview.astro';
+import PracticeAreas from '@/components/home/PracticeAreas.astro';
+import WhyChooseUs from '@/components/home/WhyChooseUs.astro';
+import { site } from '@/data/site';
+---
+
+<Layout title={`About Us | ${site.companyName}`}>
+  <PageHero title="About Us" imageUrl="/images/p1.webp" />
+  <FirmOverview />
+  <PracticeAreas />
+  <WhyChooseUs />
+</Layout>

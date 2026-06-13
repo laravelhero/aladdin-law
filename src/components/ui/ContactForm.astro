@@ -1,0 +1,82 @@
+---
+import { site } from '@/data/site';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+
+const inputClass =
+  'w-full bg-brand-black/50 border border-white/10 rounded-sm px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold transition-colors';
+const selectStyle =
+  'background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23D4AF37%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E"); background-repeat: no-repeat; background-position: right 1rem top 50%; background-size: 0.65rem auto;';
+---
+
+<div
+  x-data="inquiryForm()"
+  data-access-key={site.web3formsAccessKey}
+  data-subject={`New Case Inquiry — ${site.companyName}`}
+  data-auto-reset="true"
+  class="glass-panel p-8 rounded-xl relative overflow-hidden bg-brand-black/40 border border-white/10"
+>
+  <h3 class:list={['font-serif text-white mb-2 font-medium', compact ? 'text-xl' : 'text-2xl']}>
+    {compact ? 'Free Case Review' : 'Send Us A Message'}
+  </h3>
+  <p class="text-sm text-gray-400 mb-6">
+    {compact ? 'Find out what your case is worth today.' : 'Available 24/7. We respond within 15 minutes.'}
+  </p>
+
+  <form @submit.prevent="submit" class="space-y-4 relative z-10">
+    <!-- Success overlay -->
+    <div
+      x-show="submitted"
+      x-transition
+      style="display: none;"
+      class="absolute inset-0 bg-brand-gray/90 backdrop-blur-sm rounded-lg flex flex-col items-center justify-center text-center p-6 z-20"
+    >
+      <i class="fa-solid fa-circle-check text-5xl text-brand-gold mb-4"></i>
+      <h4 class="text-white font-serif text-xl mb-2">Request Received</h4>
+      <p class="text-gray-400 text-sm">An attorney will call you shortly.</p>
+    </div>
+
+    <div x-show="error" class="bg-red-500/10 border border-red-500/30 text-red-400 p-3 rounded-sm text-sm" style="display: none;">
+      There was an error sending your request. Please call us directly.
+    </div>
+
+    <input type="text" required placeholder="Full Name" x-model="form.name" class={inputClass} :disabled="loading" />
+    <input type="email" placeholder="Email Address" x-model="form.email" class={inputClass} :disabled="loading" />
+    <input type="tel" required placeholder="Phone Number" x-model="form.phone" class={inputClass} :disabled="loading" />
+    <select x-model="form.caseType" class={`${inputClass} appearance-none cursor-pointer`} style={selectStyle} :disabled="loading">
+      <option value="" disabled selected>Select Case Type</option>
+      <option value="Car Accident" class="bg-brand-gray">Car Accident</option>
+      <option value="Truck Accident" class="bg-brand-gray">Truck Accident</option>
+      <option value="Motorcycle" class="bg-brand-gray">Motorcycle Accident</option>
+      <option value="Wrongful Death" class="bg-brand-gray">Wrongful Death</option>
+      <option value="Other" class="bg-brand-gray">Other Injury</option>
+    </select>
+
+    {
+      !compact && (
+        <textarea placeholder="Tell us what happened (optional)" rows="4" x-model="form.message" class={inputClass} :disabled="loading" />
+      )
+    }
+
+    <button
+      type="submit"
+      :disabled="loading"
+      class="w-full btn-gold text-brand-black font-bold px-6 py-3 rounded-sm uppercase tracking-wide mt-2 disabled:opacity-50 flex justify-center items-center gap-2"
+    >
+      <span x-show="!loading">Request Free Evaluation</span>
+      <span x-show="loading" style="display: none;"><i class="fa-solid fa-circle-notch fa-spin"></i> Sending...</span>
+    </button>
+
+    {
+      compact && (
+        <p class="text-center text-xs text-gray-500 mt-2">
+          <i class="fa-solid fa-lock mr-1" /> 100% Secure &amp; Confidential
+        </p>
+      )
+    }
+  </form>
+</div>

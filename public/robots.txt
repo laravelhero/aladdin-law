@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alauddinlaw.com/sitemap-index.xml

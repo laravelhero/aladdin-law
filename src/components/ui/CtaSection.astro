@@ -1,0 +1,54 @@
+---
+import { ctaBanner } from '@/data/sections';
+
+interface Props {
+  heading?: string;
+  paragraph?: string;
+  phone?: string;
+  phoneRaw?: string;
+  ctaText?: string;
+  ctaUrl?: string;
+}
+
+const {
+  heading = ctaBanner.heading,
+  paragraph = ctaBanner.paragraph,
+  phone = ctaBanner.phone,
+  phoneRaw = ctaBanner.phoneRaw,
+  ctaText = ctaBanner.ctaText,
+  ctaUrl = ctaBanner.ctaUrl,
+} = Astro.props;
+---
+
+<section class="relative py-24 bg-cta-pattern bg-cover bg-center bg-fixed">
+  <div class="absolute inset-0 bg-brand-black/90"></div>
+  <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+    <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white mb-6">
+      {heading}
+    </h2>
+    <p class="text-xl text-gray-300 mb-10 font-light">{paragraph}</p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+      <a
+        href={`tel:${phoneRaw}`}
+        class="group flex items-center gap-4 bg-brand-dark/80 backdrop-blur-sm border border-white/10 px-8 py-4 rounded-full hover:border-brand-gold transition-colors"
+      >
+        <div class="w-12 h-12 rounded-full bg-brand-gold/20 flex items-center justify-center text-brand-gold group-hover:scale-110 transition-transform">
+          <i class="fa-solid fa-phone-volume text-xl"></i>
+        </div>
+        <div class="text-left">
+          <p class="text-xs text-gray-400 uppercase tracking-widest">Call 24/7 For Help</p>
+          <p class="text-white font-serif text-2xl font-bold group-hover:text-brand-gold transition-colors">
+            {phone}
+          </p>
+        </div>
+      </a>
+      <span class="text-gray-500 font-serif italic">- or -</span>
+      <a
+        href={ctaUrl}
+        class="btn-gold text-brand-black font-bold px-8 py-5 rounded-full uppercase tracking-wide text-sm shadow-lg shadow-brand-gold/20"
+      >
+        {ctaText}
+      </a>
+    </div>
+  </div>
+</section>

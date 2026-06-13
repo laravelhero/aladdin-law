@@ -1,0 +1,91 @@
+---
+import { freeCaseEvaluation } from '@/data/sections';
+import { site } from '@/data/site';
+import RevealOnScroll from '@/components/ui/RevealOnScroll.astro';
+
+const inputClass =
+  'w-full bg-brand-black border border-white/10 rounded-sm px-4 py-4 text-white placeholder-gray-500 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold transition-colors font-semibold text-sm tracking-wide uppercase';
+---
+
+<section class="py-24 bg-brand-dark border-t border-white/5 relative z-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <RevealOnScroll>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white leading-tight">
+          {freeCaseEvaluation.headingMain} <span class="text-gold-gradient">{freeCaseEvaluation.headingGold}</span>
+        </h2>
+      </RevealOnScroll>
+    </div>
+
+    <RevealOnScroll delay="100ms">
+      <div
+        x-data="inquiryForm()"
+        data-access-key={site.web3formsAccessKey}
+        data-subject={`Free Case Evaluation — ${site.companyName}`}
+      >
+        {/* Success State */}
+        <div x-show="submitted" x-transition style="display:none;" class="text-center py-16">
+          <i class="fa-solid fa-circle-check text-6xl text-brand-gold mb-6"></i>
+          <h4 class="text-white font-serif text-3xl mb-3">Request Received!</h4>
+          <p class="text-gray-400 text-lg">An attorney will contact you shortly.</p>
+        </div>
+
+        <div x-show="!submitted">
+          <div x-show="error" style="display:none;" class="bg-red-500/10 border border-red-500/30 text-red-400 p-4 rounded-sm text-sm mb-6 text-center">
+            There was an error sending your request. Please call us directly.
+          </div>
+
+          <form @submit.prevent="submit" class="space-y-6">
+            <!-- 3 Column Grid for Desktop, 1 for Mobile -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div>
+                <label class="block mb-2 text-gray-300 font-medium">Name</label>
+                <input type="text" x-model="form.name" placeholder="NAME" required :disabled="loading" class={inputClass} />
+              </div>
+              <div>
+                <label class="block mb-2 text-gray-300 font-medium">Email</label>
+                <input type="email" x-model="form.email" placeholder="EMAIL" :disabled="loading" class={inputClass} />
+              </div>
+              <div>
+                <label class="block mb-2 text-gray-300 font-medium">Phone Number</label>
+                <input type="tel" x-model="form.phone" placeholder="PHONE NUMBER" required :disabled="loading" class={inputClass} />
+              </div>
+            </div>
+
+            <div class="md:mt-2">
+              <label class="block mb-2 text-gray-300 font-medium">Describe Your Case</label>
+              <textarea x-model="form.message" rows="5" placeholder="DESCRIBE YOUR CASE" :disabled="loading" class={`${inputClass} resize-none`}></textarea>
+            </div>
+
+            <div class="flex items-start gap-3 py-2">
+              <div class="flex items-center h-5 mt-1">
+                <input id="consent_fce" type="checkbox" class="w-4 h-4 rounded border-white/20 bg-brand-black text-brand-gold focus:ring-brand-gold focus:ring-offset-brand-dark" required />
+              </div>
+              <label for="consent_fce" class="text-sm text-gray-400 font-light leading-relaxed">
+                By checking this box, you agree to receive text messages from Aladdin's Law Firm. You might reply STOP to opt-out at any
+                time. Reply help for assistance. Message and data rates may apply. Message frequency will vary.
+                <br class="hidden sm:block" />
+                <span class="mt-2 block">
+                  Learn more on our
+                  <a href="/privacy-policy" class="text-brand-gold hover:text-white transition-colors underline decoration-brand-gold/30 underline-offset-4">Privacy Policy</a>
+                  page.
+                </span>
+              </label>
+            </div>
+
+            <div class="text-center pt-8">
+              <button
+                type="submit"
+                :disabled="loading"
+                class="btn-gold bg-brand-gold hover:bg-white text-brand-black font-bold px-16 py-4 rounded-sm uppercase tracking-widest text-sm inline-flex items-center justify-center transition-all shadow-[0_0_20px_rgba(212,175,55,0.2)] disabled:opacity-50 gap-3"
+              >
+                <span x-show="!loading">Get A Free Consultation</span>
+                <span x-show="loading" style="display:none;"><i class="fa-solid fa-circle-notch fa-spin"></i> Sending...</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </RevealOnScroll>
+  </div>
+</section>

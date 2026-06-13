@@ -1,0 +1,18 @@
+---
+interface Props {
+  class?: string;
+  delay?: string;
+}
+
+const { class: className = '', delay } = Astro.props;
+---
+
+<div
+  x-data="{ active: false }"
+  x-intersect.margin.-100px.once="active = true"
+  class:list={['reveal', className]}
+  :class="active ? 'active' : ''"
+  style={delay ? `transition-delay: ${delay};` : undefined}
+>
+  <slot />
+</div>

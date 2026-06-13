@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+import ContactForm from '@/components/ui/ContactForm.astro';
+import CtaSection from '@/components/ui/CtaSection.astro';
+import RevealOnScroll from '@/components/ui/RevealOnScroll.astro';
+import { site } from '@/data/site';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((service) => ({
+    params: { slug: service.data.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const { title, subHeading, imageUrl, body, excerpt } = service.data;
+const telHref = `tel:${site.phone.replace(/[^0-9]/g, '')}`;
+---
+
+<Layout title={`${title} | ${site.companyName}`} description={excerpt}>
+  <PageHero title={title} subHeading={subHeading} imageUrl={imageUrl} />
+
+  <!-- Service / sidebar layout — two-column with sticky sidebar -->
+  <section class="py-24 bg-brand-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row gap-12">
+        <!-- Left: Main content -->
+        <RevealOnScroll class="w-full lg:w-2/3">
+          {
+            imageUrl && (
+              <img
+                src={imageUrl}
+                alt={title}
+                class="w-full h-[400px] object-cover rounded-xl shadow-2xl mb-10 border border-white/10"
+              />
+            )
+          }
+          <div class="prose prose-lg prose-invert max-w-none text-gray-300 font-light leading-loose custom-prose" set:html={body} />
+        </RevealOnScroll>
+
+        <!-- Right: Sticky sidebar -->
+        <RevealOnScroll class="w-full lg:w-1/3 space-y-8" delay="200ms">
+          <div class="sticky top-32 space-y-8">
+            <ContactForm compact={true} />
+
+            <div class="bg-brand-gold/10 border border-brand-gold/30 p-8 rounded-xl text-center">
+              <i class="fa-solid fa-phone-volume text-4xl text-brand-gold mb-4"></i>
+              <h4 class="text-white font-serif text-xl mb-2">Need Immediate Help?</h4>
+              <p class="text-gray-400 text-sm mb-4">Our legal team is available 24/7 to answer your call.</p>
+              <a href={telHref} class="text-brand-gold font-bold text-2xl hover:text-white transition-colors">
+                {site.phone}
+              </a>
+            </div>
+          </div>
+        </RevealOnScroll>
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+</Layout>

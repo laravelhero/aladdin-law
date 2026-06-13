@@ -1,0 +1,24 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { site } from '@/data/site';
+---
+
+<Layout title={`Page Not Found | ${site.companyName}`}>
+  <section class="min-h-[70vh] flex items-center justify-center bg-brand-black px-4 pt-32 pb-20">
+    <div class="text-center max-w-xl">
+      <p class="font-serif text-8xl sm:text-9xl font-bold text-gold-gradient mb-6">404</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-4">Page Not Found</h1>
+      <p class="text-gray-400 text-lg mb-10">
+        The page you're looking for doesn't exist or has been moved. Let's get you back on track.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/" class="btn-gold text-brand-black font-bold px-8 py-4 rounded-sm uppercase tracking-widest text-sm">
+          Back to Home
+        </a>
+        <a href="/contact-us" class="btn-outline-gold font-semibold px-8 py-4 rounded-sm uppercase tracking-wide text-sm">
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

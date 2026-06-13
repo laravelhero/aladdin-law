@@ -1,0 +1,11 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PracticeAreas from '@/components/home/PracticeAreas.astro';
+import { site } from '@/data/site';
+---
+
+<Layout title={`Practice Areas | ${site.companyName}`}>
+  <!-- Spacer for "without header" layout -->
+  <div style="padding-top: 150px; background-color: #111111;"></div>
+  <PracticeAreas />
+</Layout>

@@ -1,0 +1,107 @@
+---
+import { getInTouch } from '@/data/sections';
+import { site } from '@/data/site';
+import RevealOnScroll from '@/components/ui/RevealOnScroll.astro';
+
+const fieldClass =
+  'w-full bg-brand-black border border-white/5 text-white placeholder-gray-500 rounded-md px-4 py-3.5 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold focus:outline-none transition-colors text-sm';
+---
+
+<section class="py-24 bg-brand-black">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <!-- Left Content: Text & Contact Info -->
+      <RevealOnScroll>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-6">{getInTouch.heading}</h2>
+        {getInTouch.paragraph && <p class="text-gray-400 text-lg leading-relaxed mb-10 max-w-lg">{getInTouch.paragraph}</p>}
+
+        <div class="space-y-8">
+          {
+            getInTouch.contactInfo.map((info) => {
+              const inner = (
+                <>
+                  {info.icon && (
+                    <div class="w-12 h-12 rounded-full bg-brand-dark flex items-center justify-center shrink-0 border border-white/5 group-hover:border-brand-gold/30 transition-colors">
+                      <i class={`fa-solid ${info.icon} text-gold-gradient text-lg`} />
+                    </div>
+                  )}
+                  <div class="pt-1">
+                    <h3 class="text-white font-bold text-lg mb-1">{info.title}</h3>
+                    {info.line1 && (
+                      <p class:list={['text-gray-400 text-sm', info.url && 'group-hover:text-brand-gold transition-colors']}>{info.line1}</p>
+                    )}
+                    {info.line2 && <p class="text-gray-400 text-sm mt-0.5">{info.line2}</p>}
+                  </div>
+                </>
+              );
+              return info.url ? (
+                <a href={info.url} class="flex items-start gap-4 group hover:opacity-80 transition-opacity cursor-pointer">
+                  {inner}
+                </a>
+              ) : (
+                <div class="flex items-start gap-4 group">{inner}</div>
+              );
+            })
+          }
+        </div>
+      </RevealOnScroll>
+
+      <!-- Right Content: Form Container -->
+      <RevealOnScroll delay="200ms">
+        <div class="bg-brand-dark p-8 sm:p-10 rounded-lg border border-white/5 shadow-2xl relative">
+          <div class="relative z-10">
+            <h3 class="font-serif text-2xl text-white mb-2">{getInTouch.formHeading}</h3>
+            {getInTouch.formSubheading && <p class="text-gray-400 text-sm mb-8">{getInTouch.formSubheading}</p>}
+
+            <div
+              x-data="inquiryForm()"
+              data-access-key={site.web3formsAccessKey}
+              data-subject={`New Message — ${site.companyName}`}
+            >
+              {/* Success State */}
+              <div x-show="submitted" x-transition style="display:none;" class="text-center py-16">
+                <i class="fa-solid fa-circle-check text-5xl text-brand-gold mb-4"></i>
+                <h4 class="text-white font-serif text-2xl mb-2">Message Received!</h4>
+                <p class="text-gray-400">An attorney will contact you shortly.</p>
+              </div>
+
+              <div x-show="!submitted">
+                <div x-show="error" style="display:none;" class="bg-red-500/10 border border-red-500/30 text-red-400 p-3 rounded-sm text-sm mb-4">
+                  There was an error sending your message. Please call us directly.
+                </div>
+
+                <form @submit.prevent="submit" class="space-y-4">
+                  <input type="text" x-model="form.name" placeholder="Name" required :disabled="loading" class={fieldClass} />
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input type="email" x-model="form.email" placeholder="Email" :disabled="loading" class={fieldClass} />
+                    <input type="tel" x-model="form.phone" placeholder="Phone Number" required :disabled="loading" class={fieldClass} />
+                  </div>
+
+                  <textarea x-model="form.message" rows="4" placeholder="Describe Your Case" :disabled="loading" class={`${fieldClass} resize-y`}></textarea>
+
+                  <div class="flex items-start gap-3">
+                    <input type="checkbox" id="sms_consent" class="mt-1 accent-brand-gold" checked />
+                    <label for="sms_consent" class="text-gray-400 text-xs leading-relaxed">
+                      By checking this box, you agree to receive text messages from Aladdin's Law Firm. You might reply STOP to opt-out at any
+                      time. Reply help for assistance. Message and data rates may apply. Message frequency will vary.<br />
+                      Learn more on our <a href="/privacy-policy" class="text-brand-gold hover:underline">Privacy Policy</a> page.
+                    </label>
+                  </div>
+
+                  <button
+                    type="submit"
+                    :disabled="loading"
+                    class="w-full bg-brand-gold hover:bg-white text-brand-black font-bold uppercase tracking-wider py-4 px-6 rounded-md transition-all text-sm disabled:opacity-50 flex justify-center items-center gap-2"
+                  >
+                    <span x-show="!loading">{getInTouch.formButtonText}</span>
+                    <span x-show="loading" style="display:none;"><i class="fa-solid fa-circle-notch fa-spin"></i> Sending...</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </RevealOnScroll>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import { blogCards } from '@/data/sections';
+import RevealOnScroll from '@/components/ui/RevealOnScroll.astro';
+
+interface Props {
+  limit?: number;
+}
+
+const { limit = blogCards.postsPerPage } = Astro.props;
+
+const stripAndLimit = (html: string, max: number) => {
+  const text = html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+  return text.length > max ? `${text.slice(0, max).trimEnd()}…` : text;
+};
+
+const dateFmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime())
+  .slice(0, limit);
+---
+
+<section id="blog-cards-default" class="py-24 bg-brand-dark">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header Section -->
+    <div class="text-center mb-16 max-w-3xl mx-auto">
+      <RevealOnScroll>
+        {
+          blogCards.preHeading && (
+            <p class="text-brand-gold font-bold tracking-widest uppercase text-sm mb-4">{blogCards.preHeading}</p>
+          )
+        }
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white mb-6">
+          {blogCards.headingMain} <span class="text-gold-gradient">{blogCards.headingGold}</span>
+        </h2>
+        {blogCards.paragraph && <p class="text-gray-400 text-lg leading-relaxed mx-auto">{blogCards.paragraph}</p>}
+      </RevealOnScroll>
+    </div>
+
+    <!-- Blog Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {
+        posts.length > 0 ? (
+          posts.map((post, i) => (
+            <RevealOnScroll delay={`${(i % 3) * 100}ms`}>
+              <a
+                href={`/blog/${post.data.slug}`}
+                class="group block bg-brand-black border border-white/5 rounded-xl overflow-hidden hover-gold-glow h-full flex flex-col"
+              >
+                <div class="relative overflow-hidden h-60 shrink-0">
+                  <img
+                    src={post.data.imageUrl ?? '/images/blog-default.jpg'}
+                    alt={post.data.title}
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span class="absolute top-4 left-4 bg-brand-gold text-brand-black text-xs font-bold px-3 py-1 rounded-sm uppercase tracking-wider">
+                    {post.data.categoryName ?? 'Uncategorized'}
+                  </span>
+                </div>
+                <div class="p-8 flex flex-col flex-1">
+                  <div class="flex items-center gap-4 text-xs font-semibold text-gray-500 mb-4 uppercase tracking-wider">
+                    <span class="flex items-center gap-2">
+                      <i class="fa-regular fa-calendar" />
+                      {dateFmt.format(post.data.publishedAt)}
+                    </span>
+                    {post.data.authorName && (
+                      <span class="flex items-center gap-2">
+                        <i class="fa-regular fa-user" />
+                        {post.data.authorName}
+                      </span>
+                    )}
+                  </div>
+
+                  <h2 class="font-serif text-2xl md:text-3xl font-bold text-white mb-4 group-hover:text-brand-gold transition-colors leading-tight">
+                    {post.data.title}
+                  </h2>
+
+                  <p class="text-gray-400 text-base leading-relaxed mb-8 flex-1 line-clamp-3">
+                    {stripAndLimit(post.data.excerpt ?? post.data.body, 150)}
+                  </p>
+
+                  <div class="mt-auto">
+                    <span class="text-brand-gold text-sm font-bold uppercase tracking-widest group-hover:text-white transition-colors flex items-center gap-2">
+                      Read Article <i class="fa-solid fa-chevron-right text-xs" />
+                    </span>
+                  </div>
+                </div>
+              </a>
+            </RevealOnScroll>
+          ))
+        ) : (
+          <div class="col-span-1 md:col-span-2 lg:col-span-3 text-center py-12 border border-white/5 bg-brand-black rounded-xl">
+            <p class="text-gray-400">No blog posts published yet.</p>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>

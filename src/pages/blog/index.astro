@@ -1,0 +1,11 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import BlogCards from '@/components/home/BlogCards.astro';
+import { site } from '@/data/site';
+---
+
+<Layout title={`Blog | ${site.companyName}`}>
+  <!-- Spacer for "without header" layout -->
+  <div style="padding-top: 150px; background-color: #111111;"></div>
+  <BlogCards limit={100} />
+</Layout>

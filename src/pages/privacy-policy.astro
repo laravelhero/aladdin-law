@@ -1,0 +1,17 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { site } from '@/data/site';
+
+const content =
+  "<h2><strong>What Information Do We Collect?</strong></h2><p>We collect information from you when you fill out a form on our website, including your name, email address, and phone number. This information is used solely to respond to your inquiry.</p><h2><strong>How Do We Use Your Information?</strong></h2><p>Any information we collect may be used to respond to your inquiry, improve our website, and send follow-up communications related to your case inquiry. We do not sell, trade, or share your personal information with third parties without your consent.</p><h2><strong>Cookies</strong></h2><p>Our website uses cookies to enhance the user experience and analyze site traffic. You may choose to disable cookies through your browser settings.</p><h2><strong>Third-Party Links</strong></h2><p>Our website may contain links to third-party sites. These sites have their own privacy policies, and we are not responsible for their content or practices.</p><h2><strong>Data Security</strong></h2><p>We implement industry-standard security measures to protect your personal information. However, no method of internet transmission is 100% secure.</p><h2><strong>Attorney-Client Privilege</strong></h2><p>Submitting a contact form does not create an attorney-client relationship. Confidential information should not be submitted until an attorney-client relationship has been formally established.</p><h2><strong>Contact Us</strong></h2><p>If you have questions about this Privacy Policy, contact us at info@alauddinslawfirm.com.</p>";
+---
+
+<Layout title={`Privacy Policy | ${site.companyName}`}>
+  <PageHero title="Privacy Policy" />
+  <section class="py-24 bg-brand-dark">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="prose prose-lg prose-invert max-w-none text-gray-300 font-light leading-loose custom-prose" set:html={content} />
+    </div>
+  </section>
+</Layout>

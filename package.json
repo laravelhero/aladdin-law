@@ -1,0 +1,25 @@
+{
+  "name": "alauddinlaw-astro",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@alpinejs/intersect": "^3.15.12",
+    "@astrojs/alpinejs": "^0.5.0",
+    "@astrojs/sitemap": "^3.7.3",
+    "@fortawesome/fontawesome-free": "^7.2.0",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.1",
+    "alpinejs": "^3.15.12",
+    "astro": "^6.4.6",
+    "tailwindcss": "^4.3.1"
+  }
+}
