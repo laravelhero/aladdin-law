@@ -17,20 +17,22 @@ export const hero = {
 export const trustSignals = {
   stats: [
     { type: 'stars', label: 'Client Rating', value: '5.0/5.0' },
-    { type: 'counter', label: 'Millions Recovered', value: '$500+', counterSuffix: '+M', counterTarget: 500 },
-    { type: 'counter', label: 'Years Experience', value: '25+', counterSuffix: '+', counterTarget: 25 },
-    { type: 'counter', label: 'Cases Handled', value: '10k+', counterSuffix: 'k+', counterTarget: 10 },
+    { type: 'badge', image: '/images/badge-texas-trial-lawyers.png', alt: 'Texas Trial Lawyers Association' },
+    { type: 'badge', image: '/images/badge-state-bar-texas.png', alt: 'State Bar of Texas' },
+    { type: 'badge', image: '/images/badge-texas-mediator.png', alt: 'Texas Mediator Credentialing Association' },
   ] as Array<{
-    type: 'stars' | 'counter';
-    label: string;
-    value: string;
+    type: 'stars' | 'counter' | 'badge';
+    label?: string;
+    value?: string;
     counterSuffix?: string;
     counterTarget?: number;
+    image?: string;
+    alt?: string;
   }>,
 };
 
 export const firmOverview = {
-  imageUrl: '/images/about-us.webp',
+  imageUrl: '/images/firm-attorney.jpg',
   imageAlt: "Aladdin's Law Firm Attorney",
   accentLabel: 'Millions',
   accentSublabel: 'Recovered',
@@ -43,10 +45,8 @@ export const firmOverview = {
 };
 
 export const whyChooseUs = {
-  imageUrl: '/images/why-choose-us.jpg',
-  imageAlt: "Attorney at Aladdin's Law Firm",
-  accentStat: 'Millions',
-  accentLabel: 'Recovered',
+  imageUrl: '/images/texas-genie.png',
+  imageAlt: "The Texas Genie — Aladdin's Law Firm",
   kicker: "Why Choose Aladdin's Law Firm",
   line1: 'Demand Justice.',
   line2: 'Demand The Best.',

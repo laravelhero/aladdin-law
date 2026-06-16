@@ -7,28 +7,34 @@ import AnimatedCounter from '@/components/ui/AnimatedCounter.astro';
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-white/5">
       {
-        trustSignals.stats.map((stat) => (
-          <div class="px-4">
-            {stat.type === 'stars' && (
-              <div class="flex justify-center text-brand-gold text-sm sm:text-base mb-2">
-                {Array.from({ length: 5 }).map(() => (
-                  <i class="fa-solid fa-star" />
-                ))}
-              </div>
-            )}
-            <p class="font-serif text-2xl sm:text-3xl font-bold text-white">
-              {stat.type === 'counter' ? (
-                <>
-                  {stat.label.includes('Recovered') && '$'}
-                  <AnimatedCounter target={stat.counterTarget ?? 10} suffix={stat.counterSuffix ?? '+'} />
-                </>
-              ) : (
-                stat.value
+        trustSignals.stats.map((stat) =>
+          stat.type === 'badge' ? (
+            <div class="px-4 flex items-center justify-center">
+              <img src={stat.image} alt={stat.alt} class="h-20 sm:h-24 w-auto object-contain" loading="lazy" />
+            </div>
+          ) : (
+            <div class="px-4">
+              {stat.type === 'stars' && (
+                <div class="flex justify-center text-brand-gold text-sm sm:text-base mb-2">
+                  {Array.from({ length: 5 }).map(() => (
+                    <i class="fa-solid fa-star" />
+                  ))}
+                </div>
               )}
-            </p>
-            <p class="text-xs sm:text-sm text-gray-400 uppercase tracking-widest mt-1">{stat.label}</p>
-          </div>
-        ))
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-white">
+                {stat.type === 'counter' ? (
+                  <>
+                    {stat.label?.includes('Recovered') && '$'}
+                    <AnimatedCounter target={stat.counterTarget ?? 10} suffix={stat.counterSuffix ?? '+'} />
+                  </>
+                ) : (
+                  stat.value
+                )}
+              </p>
+              <p class="text-xs sm:text-sm text-gray-400 uppercase tracking-widest mt-1">{stat.label}</p>
+            </div>
+          )
+        )
       }
     </div>
   </div>
